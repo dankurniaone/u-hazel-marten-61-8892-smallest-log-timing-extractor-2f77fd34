@@ -1,3 +1,3 @@
-import os,re
-i,=os.listdir('/input')
-print(sum(map(int,re.findall('took=(\\d{1,30})ms',open('/input/'+i).read()))),file=open('/output/'+i[:-2]+'out','w'))
+import glob,re
+f,=glob.glob('/input/*')
+print(sum(map(int,re.findall('took=(\d+)ms',open(f).read()))),file=open(f.replace('in','out'),'w'))
